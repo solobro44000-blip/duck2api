@@ -16,10 +16,9 @@ func RegisterRouter() *gin.Engine {
 	router.Use(middlewares.Cors)
 
 	router.GET("/", func(c *gin.Context) {
-		c.JSON(200, gin.H{
-			"message": "Hello, world!",
-		})
-	})
+    c.File("./duck-ai.html")
+    })
+	
 
 	router.GET("/ping", func(c *gin.Context) {
 		c.JSON(200, gin.H{
